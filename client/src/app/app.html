@@ -1,0 +1,174 @@
+<div class="shell" [class]="'shell shell--bg-' + bgPreset">
+  <div class="bg-layer" aria-hidden="true">
+    <div class="orb orb--one"></div>
+    <div class="orb orb--two"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <main class="page">
+    <div class="toolbar" role="group" aria-label="Background style">
+      <span class="toolbar__label">Backdrop</span>
+      <button
+        type="button"
+        class="chip chip--sm"
+        [class.chip--active]="bgPreset === 'aurora'"
+        (click)="setBgPreset('aurora')"
+      >
+        Aurora
+      </button>
+      <button
+        type="button"
+        class="chip chip--sm"
+        [class.chip--active]="bgPreset === 'grid'"
+        (click)="setBgPreset('grid')"
+      >
+        Blueprint
+      </button>
+      <button
+        type="button"
+        class="chip chip--sm"
+        [class.chip--active]="bgPreset === 'minimal'"
+        (click)="setBgPreset('minimal')"
+      >
+        Minimal
+      </button>
+    </div>
+
+    <header class="hero glass">
+      <div class="hero__profile">
+        <div class="avatar-wrap">
+          @if (!profileImageFailed) {
+            <img
+              class="avatar"
+              [src]="profileImageUrl"
+              [alt]="name + ' profile photo'"
+              (error)="onProfileImageError()"
+            />
+          } @else {
+            <div class="avatar avatar--fallback" aria-label="Profile initials">
+              {{ initials }}
+            </div>
+          }
+          <span class="status-dot" title="Open to enterprise AI & architecture discussions"></span>
+        </div>
+
+        <div class="hero__copy">
+          <p class="eyebrow">{{ location }} · ~10 Years Experience</p>
+          <h1>Hi, I’m {{ name }}</h1>
+          <p class="role">{{ roleSummary }}</p>
+        </div>
+      </div>
+
+      <p class="lead">
+        Cebu-based developer with nearly a decade of experience building scalable,
+        production-ready software systems. I focus on bridging the gap between
+        complex artificial intelligence frameworks, enterprise data pipelines, and
+        intuitive user interfaces.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn--primary" [href]="linkedInUrl" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        <a class="btn btn--secondary" [href]="githubUrl" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <button type="button" class="btn btn--ghost" (click)="copyIntro()">
+          {{ copied ? 'Copied bio!' : 'Copy intro' }}
+        </button>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="what-i-do">
+      <div class="section__head">
+        <div>
+          <h2 id="what-i-do">What I Do</h2>
+          <p class="section__sub">Filter by specialty or click a card to inspect deliverables.</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filter capabilities">
+          <button
+            type="button"
+            class="chip"
+            [class.chip--active]="activeFilter === 'all'"
+            (click)="setFilter('all')"
+          >
+            All
+          </button>
+          @for (pillar of pillars; track pillar.id) {
+            <button
+              type="button"
+              class="chip"
+              [class.chip--active]="activeFilter === pillar.id"
+              (click)="setFilter(pillar.id)"
+            >
+              {{ pillar.shortTag }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grid">
+        @for (pillar of filteredPillars; track pillar.id) {
+          <article
+            class="card glass"
+            [class.card--selected]="selectedPillarId === pillar.id"
+            (click)="togglePillar(pillar.id)"
+          >
+            <div class="card__top">
+              <h3>{{ pillar.title }}</h3>
+              <span class="card__toggle">{{ selectedPillarId === pillar.id ? '−' : '+' }}</span>
+            </div>
+            <p>{{ pillar.description }}</p>
+
+            @if (selectedPillarId === pillar.id) {
+              <ul class="highlights">
+                @for (item of pillar.highlights; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            }
+
+            <div class="tags">
+              @for (tech of pillar.stack; track tech) {
+                <span class="tag">{{ tech }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section glass panel" aria-labelledby="background">
+      <h2 id="background">Background &amp; Approach</h2>
+      <p>
+        Currently working with <strong>N-PAX Systems &amp; Consulting, Inc.</strong>, I collaborate
+        with data scientists, senior consultants, and enterprise clients to translate complex
+        business requirements into reliable, high-performing applications. Whether optimizing
+        backend performance or designing clean UIs, I thrive on solving hard technical problems
+        with maintainable code.
+      </p>
+
+      <div class="hobbies">
+        <span class="hobbies__label">Outside of engineering:</span>
+        <div class="hobbies__list">
+          @for (hobby of hobbies; track hobby.label) {
+            <button
+              type="button"
+              class="hobby-pill"
+              [class.hobby-pill--active]="activeHobby === hobby.label"
+              (click)="activeHobby = activeHobby === hobby.label ? null : hobby.label"
+            >
+              {{ hobby.label }}
+            </button>
+          }
+        </div>
+        @for (hobby of hobbies; track hobby.label) {
+          @if (activeHobby === hobby.label) {
+            <p class="hobby-detail">{{ hobby.detail }}</p>
+          }
+        }
+      </div>
+    </section>
+  </main>
+</div>
