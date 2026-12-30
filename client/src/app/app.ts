@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 
-export type PillarCategory = 'all' | 'ai' | 'fullstack' | 'data';
+export type PillarCategory = 
+  | 'all'
+  | 'ai'
+  | 'fullstack'
+  | 'data'
+  | 'web-commerce'
+  | 'infra-ops';
 
 export interface Pillar {
   id: Exclude<PillarCategory, 'all'>;
@@ -28,7 +34,7 @@ export class AppComponent {
   readonly githubUrl = 'https://github.com/alejogalon';
 
   // Place your image at client/public/images/profile.jpg (or update to a GitHub avatar URL)
-  readonly profileImageUrl = 'images/profile.jpg';
+  readonly profileImageUrl = 'images/alejovelascogalon.jpg';
   profileImageFailed = false;
 
   activeFilter: PillarCategory = 'all';
@@ -63,6 +69,32 @@ export class AppComponent {
       ],
       stack: ['Angular', 'TypeScript', '.NET / SQL', 'REST APIs'],
     },
+    {
+    id: 'web-commerce',
+    title: 'Web, Checkout & Growth Engineering',
+    shortTag: 'Web & Checkout',
+    description:
+      'I build, maintain, and improve websites and checkout pages while keeping them fast, secure, mobile-friendly, and up to date.',
+    highlights: [
+      'End-to-end website & checkout UX maintenance and conversion polish',
+      'SEO and site-speed collaboration with the Marketing Officer',
+      'Analytics and event-tracking setup for measurable funnels.',
+    ],
+    stack: ['HTML/CSS/JS', 'Checkout UX', 'SEO', 'Analytics', 'PayMongo'],
+  },
+  {
+    id: 'infra-ops',
+    title: 'Domains, Hosting & Operations',
+    shortTag: 'Hosting & Ops',
+    description:
+      'I look after day-to-day infrastructure reliability across domains, hosting, email setup, and automated backups.',
+    highlights: [
+      'DNS, domain management & SSL/security hygiene',
+      'Hosting configuration, uptime care & routine patching',
+      'Transactional/business email setup & verified backup recovery',
+    ],
+    stack: ['DNS & Domains', 'Hosting', 'Email Setup', 'Backups'],
+  },
     {
       id: 'data',
       title: 'Data Engineering & Business Intelligence',
