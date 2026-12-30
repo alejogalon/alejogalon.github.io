@@ -73,9 +73,13 @@
         <a class="btn btn--secondary" [href]="githubUrl" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
-        <!-- <button type="button" class="btn btn--ghost" (click)="copyIntro()">
-          {{ copied ? 'Copied bio!' : 'Copy intro' }}
-        </button> -->
+        <a
+        class="btn btn--resume"
+        [href]="resumeUrl"
+        download="Alejo-Galon-Resume.docx"
+      >
+        Resume (.docx)
+      </a>
       </div>
     </header>
 

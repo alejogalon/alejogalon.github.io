@@ -32,6 +32,7 @@ export class AppComponent {
     'Enterprise AI Architect, RAG Specialist & Full-Stack Developer';
   readonly linkedInUrl = 'https://ph.linkedin.com/in/alejo-galon';
   readonly githubUrl = 'https://github.com/alejogalon';
+  readonly resumeUrl = 'resume/Alejo-Galon-Resume.docx';
 
   // Place your image at client/public/images/profile.jpg (or update to a GitHub avatar URL)
   readonly profileImageUrl = 'images/alejovelascogalon.jpg';
